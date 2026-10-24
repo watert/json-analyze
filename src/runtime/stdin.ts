@@ -11,7 +11,7 @@ export async function readStdinText(): Promise<string> {
     return chunks.join("");
   }
   const parts: Uint8Array[] = [];
-  for await (const chunk of Readable.toWeb(process.stdin) as ReadableStream<Uint8Array>) {
+  for await (const chunk of Readable.toWeb(process.stdin) as unknown as ReadableStream<Uint8Array>) {
     parts.push(chunk instanceof Uint8Array ? chunk : new Uint8Array(chunk));
   }
   const total = parts.reduce((n, p) => n + p.length, 0);
@@ -29,5 +29,5 @@ export function stdinByteStream(): ReadableStream<Uint8Array> {
   if (isBun()) {
     return Bun.stdin.stream();
   }
-  return Readable.toWeb(process.stdin) as ReadableStream<Uint8Array>;
+  return Readable.toWeb(process.stdin) as unknown as ReadableStream<Uint8Array>;
 }
